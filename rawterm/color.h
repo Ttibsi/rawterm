@@ -50,6 +50,8 @@ namespace rawterm {
 
     [[nodiscard]] std::string set_foreground(const std::string&, const Color&);
     [[nodiscard]] std::string set_background(const std::string&, const Color&);
+    [[nodiscard]] std::string set_foreground(const std::string_view, const Color&);
+    [[nodiscard]] std::string set_background(const std::string_view, const Color&);
     [[nodiscard]] std::string reset_foreground();
     [[nodiscard]] std::string reset_background();
 

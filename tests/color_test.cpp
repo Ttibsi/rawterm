@@ -1,8 +1,12 @@
 #include "color.h"
 
 #include <string>
+#include <string_view>
 
 #include "include/ut.hpp"
+
+using namespace std::string_literals;
+using namespace std::literals;
 
 boost::ut::suite<"Color"> color_suite = [] {
     using namespace boost::ut;
@@ -32,12 +36,24 @@ boost::ut::suite<"Color"> color_suite = [] {
     "set_foreground"_test = [] {
         auto c = rawterm::Color(0, 255, 0);
         std::string expected = "\x1B[38;2;0;255;0mHello\x1B[39m";
-        expect(rawterm::set_foreground("Hello", c) == expected);
+        expect(rawterm::set_foreground("Hello"s, c) == expected);
     };
 
     "set_background"_test = [] {
         auto c = rawterm::Color(0, 255, 0);
         std::string expected = "\x1B[48;2;0;255;0mHello\x1B[49m";
-        expect(rawterm::set_background("Hello", c) == expected);
+        expect(rawterm::set_background("Hello"s, c) == expected);
+    };
+
+    "set_foreground_sv"_test = [] {
+        auto c = rawterm::Color(0, 255, 0);
+        std::string expected = "\x1B[38;2;0;255;0mHello\x1B[39m";
+        expect(rawterm::set_foreground("Hello"sv, c) == expected);
+    };
+
+    "set_background_sv"_test = [] {
+        auto c = rawterm::Color(0, 255, 0);
+        std::string expected = "\x1B[48;2;0;255;0mHello\x1B[49m";
+        expect(rawterm::set_background("Hello"sv, c) == expected);
     };
 };

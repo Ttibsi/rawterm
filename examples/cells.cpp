@@ -3,6 +3,9 @@
 #include <rawterm/cursor.h>
 
 #include <iostream>
+#include <string>
+
+using namespace std::string_literals;
 
 int main() {
     rawterm::enable_raw_mode();
@@ -16,10 +19,10 @@ int main() {
     for (int i = 1; i <= term_size.horizontal; i++) {
         for (int j = 1; j <= term_size.vertical; j++) {
             if (toggle) {
-                std::cout << rawterm::set_background(" ", rawterm::Colors::black);
+                std::cout << rawterm::set_background(" "s, rawterm::Colors::black);
                 toggle = false;
             } else {
-                std::cout << rawterm::set_background(" ", rawterm::Colors::white);
+                std::cout << rawterm::set_background(" "s, rawterm::Colors::white);
                 toggle = true;
             }
         }

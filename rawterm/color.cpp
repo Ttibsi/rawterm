@@ -47,6 +47,14 @@ namespace rawterm {
                std::to_string(color.blue) + 'm' + s + "\x1B[49m";
     }
 
+    [[nodiscard]] std::string set_foreground(const std::string_view sv, const Color& color) {
+        return std::format("\x1B[38;2;{};{};{}m{}\x1B[39m", color.red, color.green, color.blue, sv);
+    }
+
+    [[nodiscard]] std::string set_background(const std::string_view sv, const Color& color) {
+        return std::format("\x1B[48;2;{};{};{}m{}\x1B[49m", color.red, color.green, color.blue, sv);
+    }
+
     [[nodiscard]] std::string reset_foreground() {
         return "\x1B[39m";
     }

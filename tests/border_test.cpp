@@ -16,13 +16,13 @@ boost::ut::suite<"Border"> border_suite = [] {
         "placerat quam finibus sollicitudin. Nullam condimentum tellus ante"};
 
     "render without settings"_test = [&b, &text] {
-        std::vector<std::string> expected = {"┌─────────┐", "│Lorem i│", "│consect│",
-                                             "│Morbi i│",   "│placera│", "└─────────┘"};
+        std::vector<std::string> expected = {"┌────────┐", "│Lorem ip│", "│consecte│",
+                                             "│Morbi ip│", "│placerat│", "└────────┘"};
 
         auto rendered = b.render(text);
         expect(rendered == expected);
         // either end is a box drawing char, which is 3 bytes
-        expect(rendered.at(1).size() == 13);
+        expect(rendered.at(1).size() == 14);
     };
 
     "Set padding"_test = [&b] {
@@ -106,4 +106,42 @@ boost::ut::suite<"Border"> border_suite = [] {
     //
     //     expect(rendered.at(0) == expected);
     // };
+
+    "custom border spans the horizontal region"_test = [] {
+        auto border = rawterm::Border(rawterm::Region({3, 5}, {8, 14}), '#');
+        std::vector<std::string> lines = {"x", "123456789012", ""};
+        std::vector<std::string> expected = {"##########", "#x       #", "#12345678#",
+                                             "#        #", "##########"};
+        expect(border.render(lines) == expected);
+    };
+
+    "default frame with padding aligns all lines"_test = [] {
+        auto border = rawterm::Border(rawterm::Region({3, 5}, {8, 14}));
+        border.set_padding(2).set_title("Test");
+        std::vector<std::string> lines = {"x", "123456789012"};
+        std::vector<std::string> expected = {"┌Test────┐", "│  x     │",
+                                             "│  123456│", "└────────┘"};
+        expect(border.render(lines) == expected);
+    };
+
+    "custom frame with title and no text"_test = [] {
+        auto border = rawterm::Border(rawterm::Region({3, 5}, {8, 14}), '#');
+        border.set_padding(2).set_title("Test");
+        std::vector<std::string> lines;
+        std::vector<std::string> expected = {"#Test#####", "##########"};
+        expect(border.render(lines) == expected);
+    };
+
+    "wide titled ASCII frame aligns the right edge"_test = [] {
+        auto border = rawterm::Border(rawterm::Region({10, 3}, {20, 53}), '#');
+        border.set_title("Test");
+        std::vector<std::string> lines = {"first", "second", "third"};
+        auto rendered = border.render(lines);
+        expect(rendered.size() == 5);
+        for (const auto& row : rendered) {
+            expect(row.size() == 51);
+            expect(row.front() == '#');
+            expect(row.back() == '#');
+        }
+    };
 };

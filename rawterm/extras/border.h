@@ -66,31 +66,18 @@ namespace rawterm {
         }
 
         [[nodiscard]] std::vector<std::string> render(std::span<std::string> text) const {
-            auto trunc_title = truncated_title();
+            // Region endpoints are inclusive; the two sides occupy two columns.
+            const std::size_t inner_width = size.width() > 0 ? size.width() - 1 : 0;
+            const std::size_t padding = std::min(border_padding, inner_width);
+            const std::size_t text_width = inner_width - padding;
+            auto trunc_title = truncated_title().substr(0, inner_width);
             std::vector<std::string> render = {""};
 
-            std::size_t longest_txt = 0;
-            if (text.size()) {
-                longest_txt = std::max_element(
-                                  text.begin(), text.end(),
-                                  [](const std::string& a, const std::string& b) {
-                                      return a.size() < b.size();
-                                  })
-                                  ->size();
-            }
-
-            longest_txt += std::size_t(border_padding);
-
-            if (longest_txt > size.width()) {
-                longest_txt = size.width() - 2;
-            }
-
             // Top line
-            const std::size_t post_title_len =
-                static_cast<std::size_t>(size.width() - border_padding) - trunc_title.size();
+            const std::size_t post_title_len = inner_width - trunc_title.size();
             if (border_char.has_value()) {
                 render.at(0) = border_char.value() + trunc_title;
-                render.at(0) += std::string(post_title_len, border_char.value());
+                render.at(0) += std::string(post_title_len + 1, border_char.value());
             } else {
                 render.at(0) = CORNER_TL + trunc_title;
                 for (std::size_t i = 0; i < post_title_len; i++) {
@@ -110,13 +97,12 @@ namespace rawterm {
                     }
 
                     std::string drawable_text = line;
-                    if (line.size() > static_cast<std::size_t>(longest_txt)) {
-                        drawable_text = line.substr(0, static_cast<std::size_t>(longest_txt));
+                    if (raw_size(line) > text_width) {
+                        drawable_text = line.substr(0, text_width);
                     }
-                    const std::size_t line_buffer =
-                        size.width() - raw_size(drawable_text) - border_padding - 2;
-                    rendered_line += std::string(border_padding, ' ') + drawable_text +
-                                     std::string(border_padding + line_buffer, ' ');
+                    const std::size_t line_buffer = text_width - raw_size(drawable_text);
+                    rendered_line += std::string(padding, ' ') + drawable_text +
+                                     std::string(line_buffer, ' ');
 
                     if (border_char.has_value()) {
                         rendered_line.push_back(border_char.value());
@@ -134,7 +120,7 @@ namespace rawterm {
                 btm = std::string(render.at(0).size(), border_char.value());
             } else {
                 btm = CORNER_BL;
-                for (std::size_t i = 0; i <= size.width() - border_padding - 1; i++) {
+                for (std::size_t i = 0; i < inner_width; i++) {
                     btm += HORIZONTAL_BAR;
                 }
                 btm += CORNER_BR;

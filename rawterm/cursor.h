@@ -1,7 +1,9 @@
 #ifndef RAWTERM_CURSOR_H
 #define RAWTERM_CURSOR_H
 
+#include <format>
 #include <optional>
+#include <string>
 
 #include "screen.h"
 
@@ -31,5 +33,15 @@ namespace rawterm {
         static void cursor_show();
     };
 }  // namespace rawterm
+
+namespace std {
+    template <>
+    struct formatter<rawterm::Cursor> : formatter<string> {
+        template <typename FormatContext>
+        auto format(const rawterm::Cursor& cursor, FormatContext& ctx) const {
+            return formatter<string>::format(cursor.to_str(), ctx);
+        }
+    };
+}  // namespace std
 
 #endif  // RAWTERM_CURSOR_H

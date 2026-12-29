@@ -1,6 +1,9 @@
 # cursor.h
 An object for tracking the state of the cursor in the terminal
 
+For a cursor at row 3, column 7, `std::format("{}", cur)` returns `"Pos(3, 7)"`.
+String format specifiers such as width and alignment also work.
+
 ##### methods
 
 * `void reset();`

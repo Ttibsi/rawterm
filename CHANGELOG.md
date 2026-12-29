@@ -1,6 +1,7 @@
 ### main/HEAD
 * Update keypress reading logic to better handle copy/paste in the future
 * Added new overloads to `set_foreground` and `set_background` using string_views
+* Add `std::format` support for `rawterm::Cursor`
 
 ### v4.0.9 - 28/Jan/2026
 * Remove explicit compiler path from cmake

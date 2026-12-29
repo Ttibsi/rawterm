@@ -1,9 +1,17 @@
 #include "cursor.h"
 
+#include <format>
+
 #include "include/ut.hpp"
 
 boost::ut::suite<"Cursor"> cursor_suite = [] {
     using namespace boost::ut;
+
+    "format"_test = [] {
+        const rawterm::Cursor cur {rawterm::Pos {3, 7}};
+        expect(std::format("{}", cur) == "Pos(3, 7)");
+        expect(std::format("{:>12}", cur) == "   Pos(3, 7)");
+    };
 
     "Move"_test = [] {
         rawterm::Cursor cur;

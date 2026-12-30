@@ -110,8 +110,8 @@ boost::ut::suite<"Border"> border_suite = [] {
     "custom border spans the horizontal region"_test = [] {
         auto border = rawterm::Border(rawterm::Region({3, 5}, {8, 14}), '#');
         std::vector<std::string> lines = {"x", "123456789012", ""};
-        std::vector<std::string> expected = {"##########", "#x       #", "#12345678#",
-                                             "#        #", "##########"};
+        std::vector<std::string> expected = {
+            "##########", "#x       #", "#12345678#", "#        #", "##########"};
         expect(border.render(lines) == expected);
     };
 
@@ -119,8 +119,8 @@ boost::ut::suite<"Border"> border_suite = [] {
         auto border = rawterm::Border(rawterm::Region({3, 5}, {8, 14}));
         border.set_padding(2).set_title("Test");
         std::vector<std::string> lines = {"x", "123456789012"};
-        std::vector<std::string> expected = {"┌Test────┐", "│  x     │",
-                                             "│  123456│", "└────────┘"};
+        std::vector<std::string> expected = {
+            "┌Test────┐", "│  x     │", "│  123456│", "└────────┘"};
         expect(border.render(lines) == expected);
     };
 

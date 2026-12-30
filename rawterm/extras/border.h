@@ -101,8 +101,8 @@ namespace rawterm {
                         drawable_text = line.substr(0, text_width);
                     }
                     const std::size_t line_buffer = text_width - raw_size(drawable_text);
-                    rendered_line += std::string(padding, ' ') + drawable_text +
-                                     std::string(line_buffer, ' ');
+                    rendered_line +=
+                        std::string(padding, ' ') + drawable_text + std::string(line_buffer, ' ');
 
                     if (border_char.has_value()) {
                         rendered_line.push_back(border_char.value());

@@ -145,6 +145,13 @@ namespace rawterm {
             return render;
         };
 
+        [[nodiscard]] std::string format_line(const std::string& line) const {
+            if (border_color.has_value()) {
+                return set_foreground(line, border_color.value());
+            }
+            return line;
+        }
+
         void draw(Cursor& cur, std::span<std::string> text) const {
             // Disable if rawterm_debug
             if (detail::is_debug()) {
@@ -162,14 +169,7 @@ namespace rawterm {
             const std::vector<std::string> render_lines = render(text);
             for (int i = 0; i < static_cast<int>(render_lines.size()); i++) {
                 cur.move({size.top_left.vertical + i, size.top_left.horizontal});
-
-                if (border_color.has_value()) {
-                    std::cout << "\x1b[" << border_color.value();
-                }
-                std::cout << render_lines.at(uint32_t(i)) << std::flush;
-                if (border_color.has_value()) {
-                    std::cout << Colors::reset;
-                }
+                std::cout << format_line(render_lines.at(uint32_t(i))) << std::flush;
             }
         }
     };

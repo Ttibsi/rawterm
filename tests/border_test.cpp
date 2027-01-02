@@ -93,6 +93,18 @@ boost::ut::suite<"Border"> border_suite = [] {
         expect(rendered.at(0) == expected) << rendered.at(0);
     };
 
+    "format_line applies foreground color for both constructors"_test = [] {
+        auto default_border = rawterm::Border(rawterm::Region({2, 0}, {5, 50}));
+        expect(default_border.format_line("plain") == "plain");
+
+        default_border.set_color(rawterm::Color(0, 128, 0));
+        expect(default_border.format_line("line") == "\x1B[38;2;0;128;0mline\x1B[39m");
+
+        auto custom_border = rawterm::Border(rawterm::Region({2, 0}, {5, 50}), '#');
+        custom_border.set_color(rawterm::Color(109, 192, 35));
+        expect(custom_border.format_line("line") == "\x1B[38;2;109;192;35mline\x1B[39m");
+    };
+
     // "render with title, color"_test = [&b2, &text] {
     //     auto rendered = b2.render(&text);
     //     std::string expected = "";
